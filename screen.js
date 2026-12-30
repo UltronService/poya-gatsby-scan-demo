@@ -42,7 +42,7 @@ function movie(src,cm,done){
   check()
   if(!/^[\w-]{11}$/.test(src)){
     const v=document.createElement('video')
-    v.muted=true;v.playsInline=true;v.onended=v.onerror=finish
+    v.playsInline=true;v.onended=v.onerror=finish
     v.onplaying=playing;v.ontimeupdate=()=>{if(!v.paused)last=Date.now()}
     media.append(v);v.src=src;v.play().catch(finish)
     return
@@ -54,7 +54,7 @@ function movie(src,cm,done){
     let pos=-1
     player=new YT.Player('yt',{videoId:src,playerVars:{controls:0,playsinline:1,disablekb:1,rel:0,origin:location.origin},
       events:{
-        onReady:e=>{if(id===revision){e.target.mute();e.target.playVideo()}},
+        onReady:e=>{if(id===revision){e.target.unMute();e.target.playVideo()}},
         onError:finish,
         onStateChange:e=>{if(e.data===1)playing();if(e.data===0)finish()}
       }})
