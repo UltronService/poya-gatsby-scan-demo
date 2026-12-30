@@ -1,8 +1,11 @@
-寶雅｜GATSBY Moving Rubber 掃碼互動看板原型
-解壓縮後開啟 index.html，保持網頁在前景。鍵盤輸入 1001 至 1006 任一組後按 Enter。順序參考 config.js。預設每張 6 秒，商品介紹 20 秒。重掃重新計時。未知條碼僅短暫提示。
-門市設定
-1. 掃碼器設成 USB HID 鍵盤模式，結尾送 Enter 或 Tab。確認播放器把按鍵送入網頁，且未攔截數字鍵。
-2. 編輯 config.js，將每款的 [] 改成 ["實際條碼","另一容量條碼"]，保留前導零，避免跨品項重複。正式使用設 demo: false。
-3. 將授權影片放在 index.html 旁，設定 videos: ["ad.mp4","ad2.mp4"]。預設靜音依序播放，返回時從下一支開頭播放，單支則重新播放。未設定影片時輪播商品圖。請實機確認編碼支援。
-4. 將整個目錄部署至網站，CMS 持續播放同一個網頁網址，避免另排影片或定時強制刷新。測試連掃、逾時、重開機後焦點及實際畫面比例。
-商品圖與造型圖取自 https://www.gatsby.com.tw/product/hairstyling/moving-rubber/ 。原型供內部確認，公開播放前請確認素材授權。
+# POYA × GATSBY | MOVING RUBBER
+橫式掃碼互動看板試作版，1920×1080、1280×800。保留網頁焦點，掃碼器採 USB HID 鍵盤模式，結尾送 Enter 或 Tab。CMS 只排一個持續播放的網址，不定時重整。
+
+## 試播
+解壓後開啟 index.html 可離線測試圖片及掃碼。依序可用 1001 Spiky Edge、1002 Wild Shake、1003 Extreme Mat、1004 Casual Mat、1005 Playful Move、1006 Gloss Rise，加 Enter 模擬掃碼。
+要測試 YouTube 請用 HTTPS 靜態網站或在目錄執行 python -m http.server 8000 開啟 http://localhost:8000/ 。直接開檔會跳過 YouTube。影片靜音，禁止觸控。網路、嵌入權限、WebView 或自動播放限制均可能影響播放，逾時自動返回。
+## 播放
+主視覺 10 秒，CM 一次，循環播放。掃碼中斷，罐蓋放大，五張照片各 4 秒，該款教學影片一次，縮回後重新待機。掃不同款橫向切換，掃同款重新計時。
+## 門市設定
+config.js 的 codes 依序填入各商品的條碼字串陣列，保留前導零。正式使用前設 demo 為 false。cm 可填影片檔相對路徑，tutorials 依商品順序填入六支影片路徑，例如 ["01.mp4","02.mp4","03.mp4","04.mp4","05.mp4","06.mp4"]。預設採用 GATSBY 官網 YouTube ID，未內附 MP4。建議門市使用授權本機 MP4，並測試播放器解碼、重開機焦點及掃碼。
+素材來自使用者提供的主視覺及 https://www.gatsby.com.tw/product/hairstyling/moving-rubber/ 。內部確認用，公開播放前請確認使用授權。

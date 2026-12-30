@@ -1,63 +1,9 @@
-<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>GATSBY | MOVING RUBBER</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#101013;color:white;font:600 3vmin Arial,"Microsoft JhengHei",sans-serif;overflow:hidden}
-main{height:89vh;display:flex;align-items:center;justify-content:space-evenly;background:radial-gradient(ellipse at 100% 110%,var(--c),transparent 68%),#111116}
-article{width:46vw}header{font:bold 3vmin Arial;letter-spacing:.15em}small{color:#ccc;font-size:1.8vmin}h1{font:italic 1000 6.6vw/.91 Arial;margin:5vmin 0 3vmin;letter-spacing:-.06em;text-transform:uppercase}h2{font-size:4.8vmin;margin:0 0 2vmin}figure{margin:0;position:relative;width:min(40vw,70vh)}img{display:block;width:100%;border-radius:3vmin}#wax{position:absolute;width:47%;left:-12%;bottom:-6%;filter:drop-shadow(0 2vmin 2vmin #0006)}
-footer{background:white;color:#15151b;height:11vh;display:flex;justify-content:center;align-items:center;gap:3vw;font-size:3.6vmin}b{background:#17171a;color:white;padding:.5em 1em;border-radius:2em;font-size:2.4vmin}
-#spec{margin-top:4vmin;font-size:2.6vmin}i{display:inline-block;width:2.3vw;height:1.7vmin;transform:skew(-12deg);margin-right:.45vw;background:#ffffff38}i.on{background:white}p{display:flex;gap:2vw;align-items:center}video{position:absolute;inset:0;width:100%;height:89vh;background:black;object-fit:contain}aside{position:absolute;bottom:13vh;left:50%;transform:translateX(-50%);padding:1em;background:#17171a;border-radius:1em;white-space:nowrap}
-@media(orientation:portrait){main{flex-direction:column-reverse}article{width:85vw}figure{width:min(68vw,41vh)}h1{font-size:9vw;margin:2vh 0}header{font-size:3.5vw}h2{margin-bottom:1vh}i{width:5vw}#spec{margin-top:1vh}p{margin:1vh 0}footer{font-size:3.9vw}}
-</style>
-<main><article><header>GATSBY　<small>MOVING RUBBER</small></header><h1></h1><h2></h2><div id="tag"></div><div id="spec"></div></article><figure><img id="face"><img id="wax"></figure></main>
-<video muted playsinline hidden></video><footer><b></b><span></span></footer><aside hidden>找不到這款商品，請掃描系列商品條碼</aside>
-<script src="config.js"></script><script>
-const $=s=>document.querySelector(s), v=$('video'), cfg=settings
-const items=[
-['Spiky Edge','超強塑型髮腊','激強站立','#ca3b79',10,3],
-['Wild Shake','狂野塑型髮腊','層次躍動','#7690c3',9,4],
-['Extreme Mat','強立消光髮泥','立體顯著','#565867',10,1],
-['Casual Mat','隨意塑型髮腊','隨性消光','#89a0a8',7,1],
-['Playful Move','彈力塑型髮腊','自由律動','#285da8',8,6],
-['Gloss Rise','強豎光耀髮腊','動感狂放','#b5bb14',10,10]]
-let timer,epoch=0,slide=0,clip=0,notice
-function bar(label,n){return '<p>'+label+'<strong>'+'<i class=on></i>'.repeat(n)+'<i></i>'.repeat(10-n)+'</strong>'+n+'/10</p>'}
-function paint(i,detail){
- const [name,zh,tag,c,h,g]=items[i]
- $('main').style.setProperty('--c',c)
- $('h1').innerHTML=name.replace(' ','<br>');$('h2').textContent=zh
- $('#tag').textContent=tag;$('#face').src=(i+1)+'.jpg';$('#wax').src=(i+1)+'.png'
- $('#spec').innerHTML=detail?bar('定型力',h)+bar('光澤度',g):''
-}
-function reset(){
- clearTimeout(timer);epoch++;v.ontimeupdate=v.onerror=v.onended=v.onplaying=null;v.pause();v.hidden=true;v.removeAttribute('src');v.load()
-}
-function idle(images=false){
- reset();$('b').textContent='SCAN';$('footer span').textContent='掃描瓶身條碼，看看適合你的造型'
- const id=epoch
- function fallback(){if(id===epoch)idle(true)}
- if(!images&&cfg.videos.length){paint(slide%6,false);
- v.onended=()=>{if(id===epoch)idle()};v.onerror=fallback
- v.onplaying=()=>{if(id===epoch){clearTimeout(timer);v.hidden=false}}
- v.ontimeupdate=()=>{if(id===epoch&&!v.paused){clearTimeout(timer);timer=setTimeout(fallback,10000)}}
- timer=setTimeout(fallback,8000);v.src=cfg.videos[clip++%cfg.videos.length];v.play().catch(fallback)
- }else{paint(slide++%6,false);timer=setTimeout(()=>idle(),cfg.slideSeconds*1000)}
-}
-function scan(code){
- let i=cfg.codes.findIndex(a=>a.includes(code))
- if(i<0&&cfg.demo&&/^100[1-6]$/.test(code))i=Number(code)-1001
- clearTimeout(notice);$('aside').hidden=i>=0
- if(i<0){notice=setTimeout(()=>$('aside').hidden=true,1800);return}
- reset();paint(i,true);$('footer span').textContent='再掃另一款，立即切換商品'
- const end=Date.now()+cfg.seconds*1000
- function tick(){let n=Math.ceil((end-Date.now())/1000);if(n<=0)return idle();$('b').textContent=n+' 秒後返回';timer=setTimeout(tick,200)}
- tick()
-}
-let buffer='',last=0
-window.addEventListener('keydown',e=>{
- if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return
- if(Date.now()-last>1500)buffer=''
- last=Date.now()
- if(e.key==='Enter'||e.key==='Tab'){e.preventDefault();if(buffer)scan(buffer);buffer=''}
- else if(e.key.length===1)buffer=(buffer+e.key).slice(-64)
-})
-idle()
-</script></html>
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GATSBY | MOVING RUBBER</title>
+<link rel="stylesheet" href="screen.css"></head>
+<body>
+<header><div id="hero"></div></header>
+<footer><div id="logo"></div><div id="lineup"></div></footer>
+<div id="zoom"></div><main></main><div id="media"></div><aside hidden>請掃描 MOVING RUBBER 系列商品條碼</aside>
+<script src="config.js"></script><script src="products.js"></script><script src="screen.js"></script>
+</body></html>
