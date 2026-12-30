@@ -104,6 +104,7 @@ function show(j){
 }
 function openItem(i,tapped=false){
   backButton.hidden=!tapped
+  const entryDuration=tapped?1200:800
   const previous=current,change=previous>=0&&main.classList.contains('active')&&previous!==i
   stop();current=i
   const lid=lids[i].cloneNode()
@@ -121,12 +122,12 @@ function openItem(i,tapped=false){
   }else if(previous!==i||!main.classList.contains('active')){
     main.className='';zoom.replaceChildren(lid);gallery(i)
     const start=pose(i)
-    lid.animate([{transform:start+' rotate(0deg)',easing:'cubic-bezier(.2,.85,.35,1.3)'},{transform:start+' rotate(-34deg) scale(.6)',offset:.5,easing:'cubic-bezier(.22,.8,.36,1.08)'},{transform:'translate(0px,0px) scale(1) rotate(34deg) scale(1)'}],{duration:800,fill:'forwards'})
-    later(()=>main.className='active',580)
+    lid.animate([{transform:start+' rotate(0deg)',easing:'cubic-bezier(.2,.85,.35,1.3)'},{transform:start+' rotate(-34deg) scale(.6)',offset:.5,easing:'cubic-bezier(.22,.8,.36,1.08)'},{transform:'translate(0px,0px) scale(1) rotate(34deg) scale(1)'}],{duration:entryDuration,fill:'forwards'})
+    later(()=>main.className='active',entryDuration-220)
   }else{
     zoom.replaceChildren(lid);gallery(i)
   }
-  const delay=change?620:previous===i?900:960
+  const delay=change?620:previous===i?900:entryDuration+160
   for(let j=1;j<5;j++)later(()=>show(j),delay+j*settings.photoSeconds*1000)
   later(()=>movie(settings.tutorials[i]??products[i].video,false,leave),delay+5*settings.photoSeconds*1000)
 }
