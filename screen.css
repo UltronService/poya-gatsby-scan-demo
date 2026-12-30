@@ -85,3 +85,26 @@ aside{bottom:15vh;background:#000d;color:white;padding:1em 2em;left:50%;transfor
  .lengths span,p{font-size:min(3.25vw,1.65vh);margin-top:.45vh;padding:.35vh 1.3vw}
  .tips p:first-child{margin-top:.6vh}
 }
+
+/* Landscape: one shared stage for the hero and commercial, above the fixed lineup. */
+@media (orientation:landscape){
+  body{--view:100vh;--base:max(44px,calc(var(--view) * .11));height:var(--view);position:relative}
+  @supports(height:100dvh){body{--view:100dvh}}
+  header{height:calc(var(--view) - var(--base))}
+  footer{position:absolute;bottom:0;left:0;right:0}
+  #media.cm{
+    --stage:calc(var(--view) - var(--base));
+    position:absolute;inset:0 0 var(--base);overflow:hidden;
+    display:flex;align-items:center;justify-content:center;background:#fa8692;
+  }
+  #media.cm::before{
+    content:"";position:absolute;inset:-12%;
+    background:url(assets/hero.webp) center top/cover no-repeat;
+    filter:blur(32px) brightness(.82);
+  }
+  #media.cm > *{
+    position:relative;display:block;flex:none;
+    width:min(100vw,calc(var(--stage) * 16 / 9));
+    height:min(56.25vw,var(--stage));
+  }
+}
