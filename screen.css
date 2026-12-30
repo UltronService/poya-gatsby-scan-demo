@@ -45,3 +45,43 @@ aside{bottom:15vh;background:#000d;color:white;padding:1em 2em;left:50%;transfor
 #hero{position:relative;left:50%;transform:translateX(-50%)} header{display:block}
 #hero{left:30%;transform:translateX(-30%)}.meter b{left:max(32%,var(--score))} @media(max-aspect-ratio: 5/3){#pack{bottom:4%}#thumbs{margin-top:2vh}.tips{margin-bottom:6vh}}
 #hero{left:12%;transform:translateX(-12%)}
+
+#lineup button,#home{border:0;cursor:pointer;touch-action:manipulation;padding:0;background:none}
+#lineup button{flex:1;min-width:0;height:var(--base)}
+#lineup img{vertical-align:middle}
+#lineup button:active img{transform:scale(.9)}
+#home{position:fixed;top:1vh;right:2vw;color:white;background:#18191be6;border-radius:24px;font:bold clamp(13px,2vh,21px) sans-serif;padding:9px 15px;z-index:5}
+@media(max-height:550px) and (orientation:landscape){
+  #lineup{width:44vw}
+  #lineup button{min-height:44px}
+  #home{top:0;right:0}
+}
+@media(orientation:portrait){
+ body{--base:clamp(102px,17vh,160px);font-size:min(3.6vw,1.85vh)}
+ @supports(height:100dvh){body{height:100dvh}header{height:calc(100dvh - var(--base))}}
+ header{display:block} #hero{width:100%;left:0;transform:none;background-size:auto 112.3%;background-position:57% top}
+ footer{flex-direction:column}
+ #logo{width:77vw;height:7.7vw}
+ #lineup{width:96vw}
+ #lineup button{height:clamp(44px,8vh,74px)}
+ #lineup img{width:min(13vw,7vh)}
+ section{inset:1.2% 2.5%;grid-template-columns:100%;grid-template-rows:43% 1fr;gap:1vh}
+ #photo{height:100%;width:100%}
+ #photo img{height:100%;object-fit:cover;object-position:center 20%}
+ #thumbs{position:absolute;bottom:2%;left:2%;gap:1vw}
+ #thumbs img{width:10vw}
+ #pack{width:38%;left:auto;right:1%;bottom:1%}
+ article{padding:2vh 4vw}
+ small{font-size:3vw;padding:1vw 2vw}
+ h1{font-size:min(6vw,3vh);margin:0 2vw .5vh 0}
+ em{font-size:2.7vw}
+ strong{font-size:3.5vw}
+ .metrics{margin-top:2vh;gap:4vw}
+ .meter b{left:auto;right:0;font-size:3.6vw;top:0}
+ .meter div{height:1.7vh;margin-top:.4vh}
+ .meter{margin-bottom:1vh}
+ .lengths{gap:1vw;margin-top:1vh}
+ .tips{margin:1vh 0 0}
+ .lengths span,p{font-size:min(3.25vw,1.65vh);margin-top:.45vh;padding:.35vh 1.3vw}
+ .tips p:first-child{margin-top:.6vh}
+}

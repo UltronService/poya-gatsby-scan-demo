@@ -1,8 +1,17 @@
 const $=q=>document.querySelector(q)
 const main=$('main'), media=$('#media'),zoom=$('#zoom')
-$('#lineup').innerHTML=products.map((p,i)=>'<img alt="'+p.zh+'" src="'+(i+1)+'.png">').join('')
+$('#lineup').innerHTML=products.map((p,i)=>'<button type="button"><img alt="'+p.zh+'" src="'+(i+1)+'.png"></button>').join('')
 const lids=Array.from(document.querySelectorAll('#lineup img'))
 let current=-1,revision=0,player,notice
+const backButton=document.createElement('button')
+backButton.id='home'
+backButton.textContent='‹ 返回首頁'
+backButton.hidden=true
+document.body.append(backButton)
+backButton.onclick=()=>{if(current>=0)leave()}
+lids.forEach((img,i)=>img.parentElement.onclick=()=>{
+  if(current===-1&&!zoom.childElementCount)openItem(i,true)
+})
 function later(fn,ms){
   const id=revision
   setTimeout(()=>{if(id===revision)fn()},ms)
@@ -63,7 +72,7 @@ if(location.protocol!=='file:'){
  script.src='https://www.youtube.com/iframe_api';document.head.append(script)
 }
 function idle(){
-  stop();current=-1;main.className='';main.replaceChildren();zoom.replaceChildren()
+  backButton.hidden=true;stop();current=-1;main.className='';main.replaceChildren();zoom.replaceChildren()
   later(()=>movie(settings.cm,true,idle),settings.slideSeconds*1000)
 }
 function pose(i){
@@ -71,6 +80,7 @@ function pose(i){
   return 'translate('+(r.x+r.width/2-innerWidth/2)+'px,'+(r.y+r.height/2-innerHeight/2)+'px) scale('+r.width/(1.55*Math.max(innerWidth,innerHeight))+')'
 }
 function leave(){
+  backButton.hidden=true
   stop();main.className=''
   const i=current;current=-1
   zoom.lastElementChild?.animate([{transform:'none'},{transform:pose(i)}],{duration:440,easing:'ease-in-out',fill:'forwards'})
@@ -92,7 +102,8 @@ function show(j){
   document.querySelectorAll('#photo img,#thumbs img').forEach((img,k)=>img.classList.toggle('on',k%5===j))
   $('#photo span').textContent=j===1?'Before':'After'
 }
-function openItem(i){
+function openItem(i,tapped=false){
+  backButton.hidden=!tapped
   const previous=current,change=previous>=0&&main.classList.contains('active')&&previous!==i
   stop();current=i
   const lid=lids[i].cloneNode()

@@ -9,3 +9,5 @@
 ## 門市設定
 config.js 的 codes 依序填入各商品的條碼字串陣列，保留前導零。正式使用前設 demo 為 false。cm 可填影片檔相對路徑，tutorials 依商品順序填入六支影片路徑，例如 ["01.mp4","02.mp4","03.mp4","04.mp4","05.mp4","06.mp4"]。預設採用 GATSBY 官網 YouTube ID，未內附 MP4。建議門市使用授權本機 MP4，並測試播放器解碼、重開機焦點及掃碼。
 素材來自使用者提供的主視覺及 https://www.gatsby.com.tw/product/hairstyling/moving-rubber/ 。內部確認用，公開播放前請確認使用授權。
+
+手機直接點選首頁下方的商品罐蓋即可進入介紹。點選進入時會提供返回首頁按鈕，掃碼操作仍自動返回。
