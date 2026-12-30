@@ -1,3 +1,20 @@
+const diagnostics = new URLSearchParams(location.search).get('quality') === '1'
+  ? document.createElement('div') : null
+if (diagnostics) {
+  diagnostics.style.cssText = 'position:fixed;top:2%;left:2%;z-index:9999;background:#000d;color:white;padding:.6em;font:600 clamp(15px,2.2vmin,50px)/1.5 sans-serif;white-space:pre-line;pointer-events:none'
+  document.body.append(diagnostics)
+}
+function showQuality(label) {
+  if (!diagnostics) return
+  const frame = document.getElementById('yt')
+  const size = frame ? '\n播放器 ' + frame.clientWidth + ' × ' + frame.clientHeight + ' CSS px' : ''
+  diagnostics.textContent = 'YouTube  ' + label + size +
+    '\n網頁 ' + innerWidth + ' × ' + innerHeight + ' CSS px　DPR ' + devicePixelRatio
+}
+const qualityLabels = {
+  tiny:'144p', small:'240p', medium:'360p', large:'480p',
+  hd720:'720p', hd1080:'1080p FHD', hd1440:'1440p', hd2160:'2160p 4K'
+}
 const $=q=>document.querySelector(q)
 const main=$('main'), media=$('#media'),zoom=$('#zoom')
 $('#lineup').innerHTML=products.map((p,i)=>'<button type="button"><img alt="'+p.zh+'" src="'+(i+1)+'.png"></button>').join('')
@@ -24,6 +41,7 @@ function stop(){
   if(v)v.pause()
   media.replaceChildren()
   media.className=''
+  showQuality('等待影片')
 }
 function movie(src,cm,done){
   const id=revision
@@ -52,13 +70,20 @@ function movie(src,cm,done){
     if(!window.YT?.Player)return later(connect,150)
     media.innerHTML='<div id="yt"></div>'
     let pos=-1
+    let quality='尚未回報'
     player=new YT.Player('yt',{videoId:src,playerVars:{controls:0,playsinline:1,disablekb:1,rel:0,origin:location.origin},
       events:{
         onReady:e=>{if(id===revision){e.target.unMute();e.target.playVideo()}},
+        onPlaybackQualityChange:e=>{
+          if(id!==revision || !diagnostics)return
+          quality=qualityLabels[e.data] || e.data || '尚未回報'
+          showQuality(quality)
+        },
         onError:finish,
         onStateChange:e=>{if(e.data===1)playing();if(e.data===0)finish()}
       }})
     function monitor(){
+      showQuality(quality)
       const t=player?.getCurrentTime?.()
       if(started&&t>pos){pos=t;last=Date.now()}
       later(monitor,500)
